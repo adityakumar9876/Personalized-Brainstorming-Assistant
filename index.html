@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroSphere | AI Brainstorming Assistant</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #121212 50%, #0a0a0a 100%);
+            color: #e0e0e0;
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: #6c5ce7;
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            background: linear-gradient(135deg, #6c5ce7 0%, #00cec9 100%);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .auth-section {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            border: none;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6c5ce7 0%, #00cec9 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-section, .output-section {
+            background: rgba(20, 20, 20, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #6c5ce7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-area {
+            background: rgba(30, 30, 30, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 200px;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+            font-size: 16px;
+            resize: vertical;
+            width: 100%;
+        }
+
+        .input-area:focus {
+            outline: none;
+            border-color: #6c5ce7;
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a0a0a0;
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .tool-btn:hover {
+            background: rgba(108, 92, 231, 0.2);
+            color: #e0e0e0;
+        }
+
+        .ideas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .idea-card {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 3px solid #6c5ce7;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .idea-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #00cec9;
+        }
+
+        .idea-card p {
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+
+        .idea-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .idea-action-btn {
+            background: none;
+            border: none;
+            color: #6c5ce7;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .output-placeholder {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .output-placeholder i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .ai-thinking {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            color: #00cec9;
+            font-style: italic;
+        }
+
+        .pulse {
+            display: flex;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #6c5ce7;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .integration-section {
+            margin-top: 40px;
+            background: rgba(20, 20, 20, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .integrations {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .integration-card {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .integration-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .integration-icon {
+            font-size: 30px;
+            color: #6c5ce7;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px 0;
+            color: #666;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+        }
+
+        .glow-1 {
+            top: 10%;
+            left: 10%;
+        }
+
+        .glow-2 {
+            bottom: 10%;
+            right: 10%;
+            background: radial-gradient(circle, rgba(0, 206, 201, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: rgba(30, 30, 30, 0.9);
+            border-left: 4px solid #6c5ce7;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const Notification = ({ message, type, show }) => {
+            useEffect(() => {
+                if (show) {
+                    const timer = setTimeout(() => {
+                        // Hide notification after 3 seconds
+                        // In a real app, we'd use state management
+                        document.querySelector('.notification')?.classList.remove('show');
+                    }, 3000);
+                    return () => clearTimeout(timer);
+                }
+            }, [show]);
+
+            if (!show) return null;
+
+            return (
+                React.createElement('div', { className: `notification ${show ? 'show' : ''}` },
+                    React.createElement('i', { className: `fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}` }),
+                    ` ${message}`
+                )
+            );
+        };
+
+        const App = () => {
+            const [inputText, setInputText] = useState('');
+            const [ideas, setIdeas] = useState([]);
+            const [isThinking, setIsThinking] = useState(false);
+            const [isGoogleConnected, setIsGoogleConnected] = useState(false);
+            const [notification, setNotification] = useState({ show: false, message: '', type: '' });
+
+            const showNotification = (message, type = 'success') => {
+                setNotification({ show: true, message, type });
+                setTimeout(() => setNotification({ show: false, message: '', type: '' }), 3000);
+            };
+
+            const handleBrainstorm = async () => {
+                if (!inputText.trim()) {
+                    showNotification('Please enter some ideas or a project description to brainstorm!', 'error');
+                    return;
+                }
+
+                setIsThinking(true);
+                
+                try {
+                    // In a real app, this would call the Express backend
+                    // const response = await fetch('/api/brainstorm', {
+                    //     method: 'POST',
+                    //     headers: { 'Content-Type': 'application/json' },
+                    //     body: JSON.stringify({ prompt: inputText })
+                    // });
+                    // const newIdeas = await response.json();
+                    
+                    // Simulate API call delay
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    
+                    // Generate simulated ideas based on input
+                    const newIdeas = generateIdeasFromInput(inputText);
+                    setIdeas(prevIdeas => [...newIdeas, ...prevIdeas]);
+                    showNotification('New ideas generated successfully!');
+                } catch (error) {
+                    console.error('Error generating ideas:', error);
+                    showNotification('Failed to generate ideas. Please try again.', 'error');
+                } finally {
+                    setIsThinking(false);
+                }
+            };
+
+            const handleConnectGoogle = () => {
+                // In a real app, this would initiate the Google OAuth flow
+                setIsGoogleConnected(true);
+                showNotification('Google account connected successfully!');
+            };
+
+            const generateIdeasFromInput = (input) => {
+                const topics = input.toLowerCase().match(/\b(\w+)\b/g) || ['innovation', 'technology', 'solution'];
+                const uniqueTopics = [...new Set(topics)].filter(t => t.length > 3);
+                
+                const ideaTemplates = [
+                    `Develop a platform that helps users with ${uniqueTopics[0] || 'problems'} using AI`,
+                    `Create an app that combines ${uniqueTopics[0] || 'technology'} and ${uniqueTopics[1] || 'innovation'}`,
+                    `Build a solution for ${uniqueTopics[0] || 'business'} challenges using machine learning`,
+                    `Design a service that improves ${uniqueTopics[0] || 'productivity'} through automation`,
+                    `Implement a system that connects ${uniqueTopics[0] || 'people'} and ${uniqueTopics[1] || 'resources'}`,
+                    `Create a tool that enhances ${uniqueTopics[0] || 'efficiency'} in daily tasks`
+                ];
+                
+                return ideaTemplates.slice(0, 3).map((idea, index) => ({
+                    id: Date.now() + index,
+                    title: idea.split(' ').slice(0, 4).join(' ') + '...',
+                    description: idea,
+                    saved: false
+                }));
+            };
+
+            const handleSaveIdea = (id) => {
+                setIdeas(ideas.map(idea => 
+                    idea.id === id ? { ...idea, saved: !idea.saved } : idea
+                ));
+                showNotification('Idea saved to your collection!');
+            };
+
+            return (
+                React.createElement(React.Fragment, null,
+                    React.createElement('div', { className: 'container' },
+                        React.createElement('header', null,
+                            React.createElement('div', { className: 'logo' },
+                                React.createElement('i', { className: 'fas fa-brain logo-icon' }),
+                                React.createElement('h1', { className: 'logo-text' }, 'NeuroSphere')
+                            ),
+                            React.createElement('div', { className: 'auth-section' },
+                                React.createElement('button', { 
+                                    className: 'btn btn-secondary'
+                                }, 
+                                    React.createElement('i', { className: 'fas fa-user' }),
+                                    'Sign In'
+                                ),
+                                React.createElement('button', { 
+                                    className: `btn ${isGoogleConnected ? 'btn-secondary' : 'btn-primary'}`,
+                                    onClick: handleConnectGoogle,
+                                    disabled: isGoogleConnected
+                                }, 
+                                    React.createElement('i', { className: 'fab fa-google' }),
+                                    isGoogleConnected ? 'Connected' : 'Connect Google'
+                                )
+                            )
+                        ),
+
+                        React.createElement('div', { className: 'main-content' },
+                            React.createElement('div', { className: 'input-section' },
+                                React.createElement('h2', { className: 'section-title' },
+                                    React.createElement('i', { className: 'fas fa-lightbulb' }),
+                                    'Brainstorm Input'
+                                ),
+                                React.createElement('textarea', {
+                                    className: 'input-area',
+                                    placeholder: 'Describe your project, idea, or problem...',
+                                    value: inputText,
+                                    onChange: (e) => setInputText(e.target.value)
+                                }),
+                                
+                                React.createElement('div', { className: 'tools' },
+                                    React.createElement('button', { className: 'tool-btn' },
+                                        React.createElement('i', { className: 'fas fa-bolt' }),
+                                        'Generate Ideas'
+                                    ),
+                                    React.createElement('button', { className: 'tool-btn' },
+                                        React.createElement('i', { className: 'fas fa-expand' }),
+                                        'Expand'
+                                    ),
+                                    React.createElement('button', { className: 'tool-btn' },
+                                        React.createElement('i', { className: 'fas fa-sync' }),
+                                        'Reframe'
+                                    ),
+                                    React.createElement('button', { className: 'tool-btn' },
+                                        React.createElement('i', { className: 'fas fa-magic' }),
+                                        'Creative Mode'
+                                    ),
+                                    React.createElement('button', { className: 'tool-btn' },
+                                        React.createElement('i', { className: 'fas fa-search' }),
+                                        'Research'
+                                    )
+                                ),
+                                
+                                React.createElement('button', {
+                                    className: 'btn btn-primary',
+                                    onClick: handleBrainstorm,
+                                    disabled: isThinking
+                                },
+                                    React.createElement('i', { className: 'fas fa-brain' }),
+                                    'Start Brainstorming'
+                                ),
+                                
+                                isThinking && React.createElement('div', { className: 'ai-thinking' },
+                                    React.createElement('span', null, 'AI is thinking'),
+                                    React.createElement('div', { className: 'pulse' },
+                                        React.createElement('div', { className: 'dot' }),
+                                        React.createElement('div', { className: 'dot' }),
+                                        React.createElement('div', { className: 'dot' })
+                                    )
+                                )
+                            ),
+
+                            React.createElement('div', { className: 'output-section' },
+                                React.createElement('h2', { className: 'section-title' },
+                                    React.createElement('i', { className: 'fas fa-rocket' }),
+                                    'Ideas Generated'
+                                ),
+                                
+                                ideas.length === 0 ? (
+                                    React.createElement('div', { className: 'output-placeholder' },
+                                        React.createElement('i', { className: 'fas fa-lightbulb' }),
+                                        React.createElement('p', null, 'Your ideas will appear here after brainstorming')
+                                    )
+                                ) : (
+                                    React.createElement('div', { className: 'ideas-container' },
+                                        ideas.map(idea => (
+                                            React.createElement('div', { key: idea.id, className: 'idea-card' },
+                                                React.createElement('h3', null, idea.title),
+                                                React.createElement('p', null, idea.description),
+                                                React.createElement('div', { className: 'idea-actions' },
+                                                    React.createElement('button', {
+                                                        className: 'idea-action-btn',
+                                                        onClick: () => handleSaveIdea(idea.id)
+                                                    },
+                                                        React.createElement('i', {
+                                                            className: idea.saved ? 'fas fa-bookmark' : 'fas fa-save'
+                                                        }),
+                                                        idea.saved ? 'Saved' : 'Save'
+                                                    ),
+                                                    React.createElement('button', { className: 'idea-action-btn' },
+                                                        React.createElement('i', { className: 'fas fa-share-alt' }),
+                                                        'Share'
+                                                    )
+                                                )
+                                            )
+                                        ))
+                                    )
+                                )
+                            )
+                        ),
+
+                        React.createElement('div', { className: 'integration-section' },
+                            React.createElement('h2', { className: 'section-title' },
+                                React.createElement('i', { className: 'fas fa-plug' }),
+                                'Google Integrations'
+                            ),
+                            React.createElement('p', null, 
+                                'Connect your Google account to enhance your brainstorming experience with your personal data.'
+                            ),
+                            
+                            React.createElement('div', { className: 'integrations' },
+                                React.createElement('div', { className: 'integration-card' },
+                                    React.createElement('i', { className: 'fab fa-google-drive integration-icon' }),
+                                    React.createElement('h3', null, 'Google Drive'),
+                                    React.createElement('p', null, 'Access your documents and files directly')
+                                ),
+                                
+                                React.createElement('div', { className: 'integration-card' },
+                                    React.createElement('i', { className: 'fas fa-calendar integration-icon' }),
+                                    React.createElement('h3', null, 'Google Calendar'),
+                                    React.createElement('p', null, 'Schedule brainstorming sessions and reminders')
+                                ),
+                                
+                                React.createElement('div', { className: 'integration-card' },
+                                    React.createElement('i', { className: 'fas fa-envelope integration-icon' }),
+                                    React.createElement('h3', null, 'Gmail'),
+                                    React.createElement('p', null, 'Send ideas and summaries via email')
+                                ),
+                                
+                                React.createElement('div', { className: 'integration-card' },
+                                    React.createElement('i', { className: 'fas fa-tasks integration-icon' }),
+                                    React.createElement('h3', null, 'Google Tasks'),
+                                    React.createElement('p', null, 'Convert ideas into actionable tasks')
+                                )
+                            )
+                        )
+                    ),
+
+                    React.createElement('footer', null,
+                        React.createElement('p', null, 
+                            'NeuroSphere AI Brainstorming Assistant | Integrated with Google APIs for a personalized experience'
+                        ),
+                        React.createElement('p', null, '© 2023 NeuroSphere. All rights reserved.')
+                    ),
+
+                    React.createElement(Notification, {
+                        message: notification.message,
+                        type: notification.type,
+                        show: notification.show
+                    })
+                )
+            );
+        };
+
+        ReactDOM.render(React.createElement(App), document.getElementById('root'));
+    </script>
+</body>
+</html>
